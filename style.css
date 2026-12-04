@@ -44,8 +44,8 @@ h2 { color: var(--navy); }
 .card-head { padding: 16px 19px; border-bottom: 1px solid #e9eff2; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .card-head h2 { font-size: 16px; margin: 0; }
 .small { font-size: 12px; color: var(--muted); }
-.image-wrap { padding: 14px; background: #fbfdfe; }
-.skeleton { position: relative; width: 100%; max-width: 510px; margin: auto; line-height: 0; }
+.image-wrap { padding: 14px; background: #fbfdfe; overflow: hidden; }
+.skeleton { position: relative; width: 100%; max-width: 510px; margin: auto; line-height: 0; transition: transform .35s ease; }
 .skeleton img { display: block; width: 100%; height: auto; }
 .marker {
   position: absolute;
@@ -63,10 +63,34 @@ h2 { color: var(--navy); }
   font-size: 12px;
   line-height: 28px;
   text-align: center;
+  z-index: 1;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
 }
 .marker:hover, .marker:focus-visible { transform: translate(-50%, -50%) scale(1.2); background: #d99b28; outline: 2px solid white; }
-.marker.active { background: #d99b28; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #b87917; transform: translate(-50%, -50%) scale(1.15); }
+.marker.active { background: #d99b28; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--gold); transform: translate(-50%, -50%) scale(1.45); z-index: 3; }
 .marker.done { background: #18794e; box-shadow: 0 0 0 2px #18794e; }
+/* Acerca la ilustración al marcador activo y mantiene el punto como centro del zoom. */
+#skeleton:has(.marker.active) { transform: scale(1.55); }
+#skeleton:has(.marker[data-id="craneo"].active) { transform-origin: 49.8% 9.7%; }
+#skeleton:has(.marker[data-id="mandibula"].active) { transform-origin: 49.8% 14.5%; }
+#skeleton:has(.marker[data-id="clavicula"].active) { transform-origin: 39% 21%; }
+#skeleton:has(.marker[data-id="esternon"].active) { transform-origin: 50% 27%; }
+#skeleton:has(.marker[data-id="costillas"].active) { transform-origin: 61% 30%; }
+#skeleton:has(.marker[data-id="humero"].active) { transform-origin: 34% 30%; }
+#skeleton:has(.marker[data-id="radio"].active) { transform-origin: 28% 42%; }
+#skeleton:has(.marker[data-id="cubito"].active) { transform-origin: 71% 42%; }
+#skeleton:has(.marker[data-id="carpos"].active) { transform-origin: 28% 51.5%; }
+#skeleton:has(.marker[data-id="metacarpos"].active) { transform-origin: 23% 54%; }
+#skeleton:has(.marker[data-id="pelvis"].active) { transform-origin: 50% 46%; }
+#skeleton:has(.marker[data-id="sacro"].active) { transform-origin: 50% 48.5%; }
+#skeleton:has(.marker[data-id="femur"].active) { transform-origin: 43% 58%; }
+#skeleton:has(.marker[data-id="rotula"].active) { transform-origin: 50% 68.5%; }
+#skeleton:has(.marker[data-id="tibia"].active) { transform-origin: 46% 80%; }
+#skeleton:has(.marker[data-id="perone"].active) { transform-origin: 57% 80%; }
+#skeleton:has(.marker[data-id="tarsos"].active) { transform-origin: 45% 93%; }
+#skeleton:has(.marker[data-id="metatarsos"].active) { transform-origin: 53% 95%; }
+#skeleton:has(.marker[data-id="falangesmano"].active) { transform-origin: 77% 55%; }
+#skeleton:has(.marker[data-id="falangespie"].active) { transform-origin: 50% 97%; }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; padding: 0 18px 15px; color: var(--muted); font-size: 11px; }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; background: #239d9c; }
 .dot.gold { background: var(--gold); }
