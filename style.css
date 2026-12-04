@@ -71,6 +71,8 @@ h2 { color: var(--navy); }
 .marker.done { background: #18794e; box-shadow: 0 0 0 2px #18794e; }
 /* Acerca la ilustración al marcador activo y mantiene el punto como centro del zoom. */
 #skeleton:has(.marker.active) { transform: scale(1.55); }
+/* Cuando se selecciona una estructura, deja visible solo su marcador. */
+#skeleton:has(.marker.active) .marker:not(.active) { visibility: hidden; }
 #skeleton:has(.marker[data-id="craneo"].active) { transform-origin: 49.8% 9.7%; }
 #skeleton:has(.marker[data-id="mandibula"].active) { transform-origin: 49.8% 14.5%; }
 #skeleton:has(.marker[data-id="clavicula"].active) { transform-origin: 39% 21%; }
