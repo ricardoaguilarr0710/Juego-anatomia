@@ -126,12 +126,13 @@ button:focus-visible, select:focus-visible { outline: 3px solid #d99b28; outline
   .brand { font-size: 12px; }
   .brand span { font-size: 10px; }
   .hero { margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(25px, 7vw, 32px); line-height: 1.15; }
   .card { border-radius: 12px; }
   .card-head { padding: 13px 14px; }
   .card-head h2 { font-size: 15px; }
   .image-wrap { padding: 8px; }
   .skeleton { max-width: 100%; }
-  .marker { width: 36px; height: 36px; font-size: 12px; line-height: 32px; }
+  .marker { width: 40px; height: 40px; font-size: 12px; line-height: 36px; }
   .legend { padding: 0 12px 13px; gap: 10px; }
   .side { padding: 14px; }
   .welcome { padding: 18px 16px; }
@@ -140,10 +141,10 @@ button:focus-visible, select:focus-visible { outline: 3px solid #d99b28; outline
   .answers { grid-template-columns: 1fr; }
   .answer { min-height: 48px; padding: 12px; }
   .controls { display: grid; grid-template-columns: 1fr 1fr; }
-  .controls .btn { width: 100%; }
+  .controls .btn { width: 100%; min-height: 48px; }
   #finishEarly { grid-column: 1 / -1; }
   .select-row { display: grid; grid-template-columns: 1fr 1fr; }
-  .select-row select { width: 100%; min-width: 0; }
+  .select-row select { width: 100%; min-width: 0; min-height: 48px; }
   .stat { padding: 9px 5px; }
   .stat b { font-size: 19px; }
   .stat span { font-size: 10px; }
@@ -151,12 +152,15 @@ button:focus-visible, select:focus-visible { outline: 3px solid #d99b28; outline
   footer { padding: 16px 12px; line-height: 1.5; }
 }
 
-@media (max-width: 360px) {
-  .marker { width: 32px; height: 32px; line-height: 28px; }
+@media (max-width: 380px) {
+  main { padding-right: 10px; padding-left: 10px; }
+  .card-head { align-items: flex-start; flex-wrap: wrap; }
+  .marker { width: 36px; height: 36px; line-height: 32px; }
   .stats { gap: 5px; }
   .stat b { font-size: 17px; }
   .controls { grid-template-columns: 1fr; }
   #finishEarly { grid-column: auto; }
+  .select-row { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
